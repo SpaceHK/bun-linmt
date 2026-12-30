@@ -1,0 +1,85 @@
+{
+  "name": "bun-linmt",
+  "displayName": "Bun Lint & Format",
+  "description": "Format and lint with the bun fmt and bun lint that ship with Bun, instead of Prettier and ESLint",
+  "version": "0.0.3",
+  "publisher": "SpaceHK",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SpaceHK/bun-linmt.git"
+  },
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Formatters",
+    "Linters"
+  ],
+  "keywords": [
+    "bun",
+    "formatter",
+    "linter",
+    "prettier",
+    "eslint"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "bun-linmt.initSettings",
+        "category": "Bun",
+        "title": "Initialize Workspace Settings"
+      },
+      {
+        "command": "bun-linmt.generateRules",
+        "category": "Bun",
+        "title": "Generate Default Rules"
+      }
+    ]
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:less",
+    "onLanguage:html",
+    "onLanguage:vue",
+    "onLanguage:svelte",
+    "onLanguage:markdown",
+    "onLanguage:mdx",
+    "onLanguage:yaml",
+    "onLanguage:toml",
+    "onLanguage:graphql",
+    "onLanguage:handlebars"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "bun lint runs the ESLint configs and plugins of the project, which are code."
+    },
+    "virtualWorkspaces": false
+  },
+  "scripts": {
+    "check": "bun check && bun lint --max-warnings 0 && bun fmt --check",
+    "build": "bun build src/extension.ts --target=node --format=cjs --external vscode --outfile dist/extension.js",
+    "test": "bun run build && bun build src/extension.test.ts --target=node --format=cjs --external vscode --outfile dist/extension.test.js && vscode-test",
+    "package": "bun run build && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.0.0",
+    "@types/vscode": "~1.120.0",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1"
+  }
+}
